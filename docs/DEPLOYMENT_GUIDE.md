@@ -16,8 +16,10 @@ Files: `Dockerfile` (one image for app and worker, with fonts for the cards),
 
 1. Database: nothing to create for the self-hosted setup. (Supabase instead: create the
    project in the region closest to Dubai and copy the direct connection string.)
-2. Create the VPS (Ubuntu LTS), install Docker, point a domain (for example
-   `content.totalityestates.com`) at its IP.
+2. Create the VPS with plain Ubuntu 24.04 LTS (no control panel; Hostinger KVM 2 or
+   Hetzner both work) and point a domain (for example `content.totalityestates.com`) at
+   its IP. Install Docker, signed in as root: `curl -fsSL https://get.docker.com | sh`.
+   Then check: `docker compose version`.
 3. On the server: `git clone` the repo, then create `.env` from `.env.example`:
    - `POSTGRES_PASSWORD` (long, random) and
      `DATABASE_URL=postgresql://tci:<that password>@db:5432/tci`, `ANTHROPIC_API_KEY`, `DASHBOARD_PASSWORD`, `SESSION_SECRET` (32+
