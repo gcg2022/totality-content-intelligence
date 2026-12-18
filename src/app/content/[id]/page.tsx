@@ -2,7 +2,7 @@ import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import { connection } from "next/server";
 import * as content from "@/lib/db/content";
-import { approveItem, rejectItem, requestRevision, rescheduleItem, saveEdit, scheduleItem } from "../../actions";
+import { approveItem, rejectItem, requestRevision, rescheduleItem, saveEdit, scheduleItem, uploadImage } from "../../actions";
 import { BrandDot, dubaiTime, Loading, Nav, StatusBadge } from "@/components/ui";
 
 export default function Studio({ params }: PageProps<"/content/[id]">) {
@@ -59,6 +59,19 @@ async function StudioData({ params }: { params: PageProps<"/content/[id]">["para
           )}
           {assets.some((a) => a.ai_generated) && <p className="mt-2 text-xs text-slate-500">Contains an AI-generated image.</p>}
         </section>
+
+        {item.format !== "article" && item.format !== "newsletter" && (
+          <section>
+            <h2 className="font-semibold mb-3">{assets.length ? "Replace image" : "Add image"}</h2>
+            <form action={uploadImage} className="flex flex-wrap items-center gap-3 text-sm">
+              <input type="hidden" name="id" value={item.id} />
+              <input type="file" name="image" accept=".png,.jpg,.jpeg,.webp" required />
+              <input name="alt" placeholder="Describe the image for screen readers" className="flex-1 min-w-60 rounded-md bg-slate-900 border border-slate-700 px-3 py-2" />
+              <button className="rounded-md border border-slate-600 px-4 py-2">Upload</button>
+            </form>
+            <p className="text-xs text-slate-500 mt-2">A new image is a new version, so an approved post comes back for approval.</p>
+          </section>
+        )}
 
         <section>
           <h2 className="font-semibold mb-3">Edit</h2>

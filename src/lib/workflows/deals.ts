@@ -1,11 +1,11 @@
-import { mkdirSync, writeFileSync } from "node:fs";
-import { join } from "node:path";
-import { Resvg } from "@resvg/resvg-js";
 import { one, q, workspaceId, audit } from "../db";
 import { createItem, listItems } from "../db/content";
 import { buildReadout, discountPct, readoutCardSvg, type Deal, type Readout } from "../integrations/deals/readout";
 import type { DealSource } from "../integrations/deals/source";
 import { runItem } from "./editor";
+import { renderPng, storeAsset } from "../creative/render";
+
+export { renderPng, storeAsset };
 
 /**
  * Distressed deals stream (Ber's profile, post + image, decided 2026-12-18).
@@ -55,19 +55,6 @@ export async function liveDeals(): Promise<Deal[]> {
     originalAed: r.original_aed ? Number(r.original_aed) : null, dldVerified: r.dld_verified,
     trakheesiPermit: r.trakheesi_permit, status: r.status, listedAt: r.listed_at,
   }));
-}
-
-export function renderPng(svg: string): Buffer {
-  return new Resvg(svg, { fitTo: { mode: "width", value: 1200 }, font: { loadSystemFonts: true, defaultFontFamily: "Inter" } }).render().asPng();
-}
-
-/** Local storage for now; object storage when hosting is set up. */
-export function storeAsset(name: string, bytes: Buffer, root = process.env.STORAGE_DIR ?? "storage"): string {
-  const dir = join(root, "assets");
-  mkdirSync(dir, { recursive: true });
-  const path = join(dir, name);
-  writeFileSync(path, bytes);
-  return path;
 }
 
 /** Readouts below this many usable deals say too little to publish. */

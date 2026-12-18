@@ -31,7 +31,7 @@ export function BrandDot({ brand }: { brand: string }) {
 }
 
 export function Nav() {
-  const links = [["/", "Overview"], ["/queue", "Approvals"], ["/calendar", "Calendar"], ["/knowledge", "Knowledge"]];
+  const links = [["/", "Overview"], ["/queue", "Approvals"], ["/calendar", "Calendar"], ["/knowledge", "Knowledge"], ["/analytics", "Analytics"], ["/leads", "Leads"], ["/reports", "Reports"]];
   return (
     <nav className="border-b border-slate-800">
       <div className="mx-auto max-w-6xl px-6 h-14 flex items-center gap-8">

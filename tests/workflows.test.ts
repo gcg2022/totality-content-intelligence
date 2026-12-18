@@ -80,6 +80,11 @@ describe("editor routing", () => {
     expect(routeAfterReview("image", true, [c("x", "info")])).toEqual(["creative_production", "awaiting_approval"]);
   });
 
+  it("sends a text post with a data card through the creative step", () => {
+    expect(routeAfterReview("text", false, [], true)).toEqual(["creative_production"]);
+    expect(routeAfterReview("article", false, [], true)).toEqual(["creative_production", "awaiting_approval"]);
+  });
+
   it("sends a draft waiting on Ber's own words to Ber, not back to the writer", () => {
     expect(routeAfterReview("text", false, [{ check: "open_placeholder", severity: "blocking" }])).toEqual(["creative_production", "awaiting_approval"]);
   });
