@@ -48,6 +48,7 @@ export const SourceSchema = z.object({
   name: z.string(),
   tier: z.enum(["1", "2", "3", "4", "internal"]),
   url: z.string().url().optional(),
+  feed: z.string().url().optional(),   // RSS/Atom; set only after the feed is checked
   access: z.enum(["api", "rss", "download", "website", "mcp", "manual", "internal"]),
   brands: z.array(z.enum(["ber", "tre", "tca"])).min(1),
   reliability: z.number().int().min(1).max(5),

@@ -83,7 +83,7 @@ export function readoutCardSvg(r: Readout, opts: { weekLabel: string; source: st
   <rect width="1200" height="1200" fill="#0E1A24"/>
   <text x="80" y="140" fill="#C9A96E" font-family="Inter, Arial, sans-serif" font-size="34" letter-spacing="4">DUBAI DISTRESSED DEALS · ${esc(opts.weekLabel)}</text>
   <text x="80" y="420" fill="#FFFFFF" font-family="Inter, Arial, sans-serif" font-size="260" font-weight="700">${r.usedCount}</text>
-  <text x="80" y="490" fill="#B8C2CC" font-family="Inter, Arial, sans-serif" font-size="40">verified deals at least 10% below original price</text>
+  <text x="80" y="490" fill="#B8C2CC" font-family="Inter, Arial, sans-serif" font-size="40">verified live deals with a known original price</text>
   <text x="80" y="680" fill="#FFFFFF" font-family="Inter, Arial, sans-serif" font-size="120" font-weight="700">${pct(r.medianDiscountPct)}</text>
   <text x="80" y="740" fill="#B8C2CC" font-family="Inter, Arial, sans-serif" font-size="40">median discount (range ${pct(r.minDiscountPct)} to ${pct(r.maxDiscountPct)})</text>
   <text x="80" y="880" fill="#B8C2CC" font-family="Inter, Arial, sans-serif" font-size="36">Most deals: ${areas}</text>

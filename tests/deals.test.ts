@@ -35,3 +35,31 @@ describe("deals readout", () => {
     expect(svg).not.toMatch(/\u2014/);
   });
 });
+
+import { parseCsv, toDeal } from "../src/lib/integrations/deals/source";
+import { readoutContext, renderPng } from "../src/lib/workflows/deals";
+
+describe("deals import and card", () => {
+  it("parses a CSV export with quoted fields and numbers with commas", () => {
+    const rows = parseCsv('external_id,area,property_type,asking_aed,original_aed,dld_verified,trakheesi_permit\nD1,"Business Bay, Dubai",apartment,"1,200,000","1,500,000",yes,\nD2,JVC,apartment,800000,,no,7101234\n');
+    const deals = rows.map(toDeal);
+    expect(deals[0]).toMatchObject({ externalId: "D1", area: "Business Bay, Dubai", askingAed: 1200000, originalAed: 1500000, dldVerified: true, trakheesiPermit: null, status: "live" });
+    expect(deals[1]).toMatchObject({ originalAed: null, dldVerified: false, trakheesiPermit: "7101234" });
+  });
+
+  it("rejects a deal with no asking price", () => {
+    expect(() => toDeal({ external_id: "x", area: "a", property_type: "villa", asking_aed: "" })).toThrow();
+  });
+
+  it("draws the card to PNG and hands the writer the same numbers", () => {
+    const r = buildReadout([
+      { externalId: "1", area: "Dubai Marina", propertyType: "apartment", askingAed: 900000, originalAed: 1000000, dldVerified: true, status: "live" },
+      { externalId: "2", area: "JVC", propertyType: "apartment", askingAed: 700000, originalAed: 1000000, dldVerified: true, status: "live" },
+    ]);
+    const png = renderPng(readoutCardSvg(r, { weekLabel: "week of 21 Dec 2026", source: "test" }));
+    expect(png.subarray(1, 4).toString()).toBe("PNG");
+    const ctx = readoutContext(r, "week of 21 Dec 2026");
+    expect(ctx).toContain('"median_discount_pct": 20');
+    expect(ctx).toContain("totality_deals");
+  });
+});

@@ -10,145 +10,157 @@ on conflict (workspace_id, slug) do update set name = excluded.name, config = ex
 insert into brands (workspace_id, slug, name, kind, website_url, config, config_version)
 select id, 'tre', 'Totality Real Estate', 'company', 'https://totalityestates.com/', '{"slug":"tre","name":"Totality Real Estate","kind":"company","account":"linkedin_org","website":"https://totalityestates.com/","timezone":"Asia/Dubai","positioning":"Independent, data-led Dubai and Abu Dhabi brokerage for international investors. Buy-side. Decisions on transaction data, not brochures or developer pitches.\n","voice":{"register":"direct, anti-hype, numerate","reference_lines":["The real numbers behind every Dubai deal. Including ours.","If a deal is bad, we say so, whoever is selling it.","Dubai property, explained straight."],"do":["Lead with a figure and its source","Explain the risk alongside the opportunity","Be fair to developers: explain incentives, not accusations"],"dont":["Guaranteed returns, unsupported forecasts, \"once in a lifetime\", urgency tactics","Repeat developer prices or \"sold out\" claims as fact"]},"content_mix":{"market_intelligence":30,"investor_education":25,"property_and_investment_analysis":20,"case_studies_and_strategy":15,"direct_lead_generation":10},"cadence_start":{"posts_per_week":3,"articles_per_month":2},"conversion_goal":"qualified property investment inquiries","facts":[{"statement":"RERA 44416, trade licence 1368010","source":"totalityestates.com footer","verified":false}],"regulatory":{"rera_number":"44416","trade_licence":"1368010","property_ads_need_trakheesi":true},"lead_capture":["WhatsApp (prefilled message)","Calendly consultation","Distressed deal alerts sign-up","Emailed PDF breakdowns"]}'::jsonb, '5c98f0122ea6' from workspaces where slug = 'totality'
 on conflict (workspace_id, slug) do update set name = excluded.name, config = excluded.config, config_version = excluded.config_version;
-insert into sources (workspace_id, key, name, tier, url, access, brands, reliability, notes)
-select id, 'dld_open_data', 'Dubai Land Department open data', '1', 'https://dubailand.gov.ae/en/open-data/', 'download', array['ber','tre','tca']::text[], 5, null from workspaces where slug = 'totality'
-on conflict (workspace_id, key) do update set name = excluded.name, tier = excluded.tier, url = excluded.url, access = excluded.access, brands = excluded.brands, reliability = excluded.reliability, notes = excluded.notes;
-insert into sources (workspace_id, key, name, tier, url, access, brands, reliability, notes)
-select id, 'dxbinteract', 'DXBinteract', '1', 'https://dxbinteract.com/', 'mcp', array['tre','tca']::text[], 4, 'DLD-based. Server API access to confirm.' from workspaces where slug = 'totality'
-on conflict (workspace_id, key) do update set name = excluded.name, tier = excluded.tier, url = excluded.url, access = excluded.access, brands = excluded.brands, reliability = excluded.reliability, notes = excluded.notes;
-insert into sources (workspace_id, key, name, tier, url, access, brands, reliability, notes)
-select id, 'adrec', 'Abu Dhabi Real Estate Centre and DARI', '1', 'https://www.adrec.gov.ae/', 'website', array['tre','tca']::text[], 5, null from workspaces where slug = 'totality'
-on conflict (workspace_id, key) do update set name = excluded.name, tier = excluded.tier, url = excluded.url, access = excluded.access, brands = excluded.brands, reliability = excluded.reliability, notes = excluded.notes;
-insert into sources (workspace_id, key, name, tier, url, access, brands, reliability, notes)
-select id, 'rera_dld_regulation', 'RERA and DLD regulations', '1', 'https://dubailand.gov.ae/', 'website', array['tre']::text[], 5, null from workspaces where slug = 'totality'
-on conflict (workspace_id, key) do update set name = excluded.name, tier = excluded.tier, url = excluded.url, access = excluded.access, brands = excluded.brands, reliability = excluded.reliability, notes = excluded.notes;
-insert into sources (workspace_id, key, name, tier, url, access, brands, reliability, notes)
-select id, 'dsc', 'Dubai Statistics Center', '1', 'https://www.dsc.gov.ae/', 'website', array['ber','tre','tca']::text[], 5, null from workspaces where slug = 'totality'
-on conflict (workspace_id, key) do update set name = excluded.name, tier = excluded.tier, url = excluded.url, access = excluded.access, brands = excluded.brands, reliability = excluded.reliability, notes = excluded.notes;
-insert into sources (workspace_id, key, name, tier, url, access, brands, reliability, notes)
-select id, 'scad', 'Statistics Centre Abu Dhabi', '1', 'https://www.scad.gov.ae/', 'website', array['tre','tca']::text[], 5, null from workspaces where slug = 'totality'
-on conflict (workspace_id, key) do update set name = excluded.name, tier = excluded.tier, url = excluded.url, access = excluded.access, brands = excluded.brands, reliability = excluded.reliability, notes = excluded.notes;
-insert into sources (workspace_id, key, name, tier, url, access, brands, reliability, notes)
-select id, 'fcsc', 'UAE Federal Competitiveness and Statistics Centre', '1', 'https://fcsc.gov.ae/', 'website', array['ber','tca']::text[], 5, null from workspaces where slug = 'totality'
-on conflict (workspace_id, key) do update set name = excluded.name, tier = excluded.tier, url = excluded.url, access = excluded.access, brands = excluded.brands, reliability = excluded.reliability, notes = excluded.notes;
-insert into sources (workspace_id, key, name, tier, url, access, brands, reliability, notes)
-select id, 'cbuae', 'Central Bank of the UAE', '1', 'https://www.centralbank.ae/', 'website', array['ber','tre','tca']::text[], 5, null from workspaces where slug = 'totality'
-on conflict (workspace_id, key) do update set name = excluded.name, tier = excluded.tier, url = excluded.url, access = excluded.access, brands = excluded.brands, reliability = excluded.reliability, notes = excluded.notes;
-insert into sources (workspace_id, key, name, tier, url, access, brands, reliability, notes)
-select id, 'wam', 'WAM Emirates News Agency', '1', 'https://www.wam.ae/', 'rss', array['ber','tre','tca']::text[], 5, null from workspaces where slug = 'totality'
-on conflict (workspace_id, key) do update set name = excluded.name, tier = excluded.tier, url = excluded.url, access = excluded.access, brands = excluded.brands, reliability = excluded.reliability, notes = excluded.notes;
-insert into sources (workspace_id, key, name, tier, url, access, brands, reliability, notes)
-select id, 'u_ae', 'UAE government portal', '1', 'https://u.ae/', 'website', array['ber','tre','tca']::text[], 5, null from workspaces where slug = 'totality'
-on conflict (workspace_id, key) do update set name = excluded.name, tier = excluded.tier, url = excluded.url, access = excluded.access, brands = excluded.brands, reliability = excluded.reliability, notes = excluded.notes;
-insert into sources (workspace_id, key, name, tier, url, access, brands, reliability, notes)
-select id, 'icp_gdrfa', 'ICP and GDRFA residency rules', '1', 'https://icp.gov.ae/', 'website', array['ber','tre']::text[], 5, null from workspaces where slug = 'totality'
-on conflict (workspace_id, key) do update set name = excluded.name, tier = excluded.tier, url = excluded.url, access = excluded.access, brands = excluded.brands, reliability = excluded.reliability, notes = excluded.notes;
-insert into sources (workspace_id, key, name, tier, url, access, brands, reliability, notes)
-select id, 'difc', 'DIFC', '1', 'https://www.difc.ae/', 'website', array['tca']::text[], 5, null from workspaces where slug = 'totality'
-on conflict (workspace_id, key) do update set name = excluded.name, tier = excluded.tier, url = excluded.url, access = excluded.access, brands = excluded.brands, reliability = excluded.reliability, notes = excluded.notes;
-insert into sources (workspace_id, key, name, tier, url, access, brands, reliability, notes)
-select id, 'adgm', 'ADGM', '1', 'https://www.adgm.com/', 'website', array['tca']::text[], 5, null from workspaces where slug = 'totality'
-on conflict (workspace_id, key) do update set name = excluded.name, tier = excluded.tier, url = excluded.url, access = excluded.access, brands = excluded.brands, reliability = excluded.reliability, notes = excluded.notes;
-insert into sources (workspace_id, key, name, tier, url, access, brands, reliability, notes)
-select id, 'dfsa', 'DFSA', '1', 'https://www.dfsa.ae/', 'website', array['tca']::text[], 5, null from workspaces where slug = 'totality'
-on conflict (workspace_id, key) do update set name = excluded.name, tier = excluded.tier, url = excluded.url, access = excluded.access, brands = excluded.brands, reliability = excluded.reliability, notes = excluded.notes;
-insert into sources (workspace_id, key, name, tier, url, access, brands, reliability, notes)
-select id, 'fsra', 'ADGM FSRA', '1', 'https://www.adgm.com/operating-in-adgm/financial-services-regulatory-authority', 'website', array['tca']::text[], 5, null from workspaces where slug = 'totality'
-on conflict (workspace_id, key) do update set name = excluded.name, tier = excluded.tier, url = excluded.url, access = excluded.access, brands = excluded.brands, reliability = excluded.reliability, notes = excluded.notes;
-insert into sources (workspace_id, key, name, tier, url, access, brands, reliability, notes)
-select id, 'dubai_2040_d33', 'Dubai 2040 Master Plan and D33 Agenda', '1', null, 'download', array['ber','tre','tca']::text[], 5, null from workspaces where slug = 'totality'
-on conflict (workspace_id, key) do update set name = excluded.name, tier = excluded.tier, url = excluded.url, access = excluded.access, brands = excluded.brands, reliability = excluded.reliability, notes = excluded.notes;
-insert into sources (workspace_id, key, name, tier, url, access, brands, reliability, notes)
-select id, 'imf', 'IMF (UAE Article IV', '1', 'https://www.imf.org/', 'api', array['ber','tca']::text[], 5, null from workspaces where slug = 'totality'
-on conflict (workspace_id, key) do update set name = excluded.name, tier = excluded.tier, url = excluded.url, access = excluded.access, brands = excluded.brands, reliability = excluded.reliability, notes = excluded.notes;
-insert into sources (workspace_id, key, name, tier, url, access, brands, reliability, notes)
-select id, 'world_bank', 'World Bank data', '1', 'https://data.worldbank.org/', 'api', array['tca']::text[], 5, null from workspaces where slug = 'totality'
-on conflict (workspace_id, key) do update set name = excluded.name, tier = excluded.tier, url = excluded.url, access = excluded.access, brands = excluded.brands, reliability = excluded.reliability, notes = excluded.notes;
-insert into sources (workspace_id, key, name, tier, url, access, brands, reliability, notes)
-select id, 'knight_frank', 'Knight Frank research and The Wealth Report', '2', 'https://www.knightfrank.com/research', 'download', array['tre','tca']::text[], 4, null from workspaces where slug = 'totality'
-on conflict (workspace_id, key) do update set name = excluded.name, tier = excluded.tier, url = excluded.url, access = excluded.access, brands = excluded.brands, reliability = excluded.reliability, notes = excluded.notes;
-insert into sources (workspace_id, key, name, tier, url, access, brands, reliability, notes)
-select id, 'cbre', 'CBRE UAE market reviews', '2', null, 'download', array['tre','tca']::text[], 4, null from workspaces where slug = 'totality'
-on conflict (workspace_id, key) do update set name = excluded.name, tier = excluded.tier, url = excluded.url, access = excluded.access, brands = excluded.brands, reliability = excluded.reliability, notes = excluded.notes;
-insert into sources (workspace_id, key, name, tier, url, access, brands, reliability, notes)
-select id, 'jll', 'JLL UAE research', '2', null, 'download', array['tre','tca']::text[], 4, null from workspaces where slug = 'totality'
-on conflict (workspace_id, key) do update set name = excluded.name, tier = excluded.tier, url = excluded.url, access = excluded.access, brands = excluded.brands, reliability = excluded.reliability, notes = excluded.notes;
-insert into sources (workspace_id, key, name, tier, url, access, brands, reliability, notes)
-select id, 'savills', 'Savills research', '2', null, 'download', array['tre','tca']::text[], 4, null from workspaces where slug = 'totality'
-on conflict (workspace_id, key) do update set name = excluded.name, tier = excluded.tier, url = excluded.url, access = excluded.access, brands = excluded.brands, reliability = excluded.reliability, notes = excluded.notes;
-insert into sources (workspace_id, key, name, tier, url, access, brands, reliability, notes)
-select id, 'cushman_core', 'Cushman and Wakefield Core', '2', null, 'download', array['tre']::text[], 4, null from workspaces where slug = 'totality'
-on conflict (workspace_id, key) do update set name = excluded.name, tier = excluded.tier, url = excluded.url, access = excluded.access, brands = excluded.brands, reliability = excluded.reliability, notes = excluded.notes;
-insert into sources (workspace_id, key, name, tier, url, access, brands, reliability, notes)
-select id, 'property_monitor', 'Property Monitor', '2', null, 'manual', array['tre']::text[], 4, 'Some data paid' from workspaces where slug = 'totality'
-on conflict (workspace_id, key) do update set name = excluded.name, tier = excluded.tier, url = excluded.url, access = excluded.access, brands = excluded.brands, reliability = excluded.reliability, notes = excluded.notes;
-insert into sources (workspace_id, key, name, tier, url, access, brands, reliability, notes)
-select id, 'valustrat', 'ValuStrat', '2', null, 'download', array['tre']::text[], 4, null from workspaces where slug = 'totality'
-on conflict (workspace_id, key) do update set name = excluded.name, tier = excluded.tier, url = excluded.url, access = excluded.access, brands = excluded.brands, reliability = excluded.reliability, notes = excluded.notes;
-insert into sources (workspace_id, key, name, tier, url, access, brands, reliability, notes)
-select id, 'ubs_wealth', 'UBS Global Wealth and Family Office reports', '2', null, 'download', array['tca']::text[], 4, null from workspaces where slug = 'totality'
-on conflict (workspace_id, key) do update set name = excluded.name, tier = excluded.tier, url = excluded.url, access = excluded.access, brands = excluded.brands, reliability = excluded.reliability, notes = excluded.notes;
-insert into sources (workspace_id, key, name, tier, url, access, brands, reliability, notes)
-select id, 'henley', 'Henley and Partners migration reports', '2', null, 'download', array['ber','tca']::text[], 2, 'Methodology disputed. Always label as an estimate.' from workspaces where slug = 'totality'
-on conflict (workspace_id, key) do update set name = excluded.name, tier = excluded.tier, url = excluded.url, access = excluded.access, brands = excluded.brands, reliability = excluded.reliability, notes = excluded.notes;
-insert into sources (workspace_id, key, name, tier, url, access, brands, reliability, notes)
-select id, 'rating_agencies', 'Fitch', '2', null, 'website', array['tca']::text[], 4, null from workspaces where slug = 'totality'
-on conflict (workspace_id, key) do update set name = excluded.name, tier = excluded.tier, url = excluded.url, access = excluded.access, brands = excluded.brands, reliability = excluded.reliability, notes = excluded.notes;
-insert into sources (workspace_id, key, name, tier, url, access, brands, reliability, notes)
-select id, 'snb_finma', 'Swiss National Bank and FINMA', '2', null, 'website', array['tca']::text[], 5, null from workspaces where slug = 'totality'
-on conflict (workspace_id, key) do update set name = excluded.name, tier = excluded.tier, url = excluded.url, access = excluded.access, brands = excluded.brands, reliability = excluded.reliability, notes = excluded.notes;
-insert into sources (workspace_id, key, name, tier, url, access, brands, reliability, notes)
-select id, 'ai_index', 'Stanford AI Index and UAE AI Office', '2', null, 'download', array['ber']::text[], 4, null from workspaces where slug = 'totality'
-on conflict (workspace_id, key) do update set name = excluded.name, tier = excluded.tier, url = excluded.url, access = excluded.access, brands = excluded.brands, reliability = excluded.reliability, notes = excluded.notes;
-insert into sources (workspace_id, key, name, tier, url, access, brands, reliability, notes)
-select id, 'reuters', 'Reuters', '3', null, 'website', array['ber','tre','tca']::text[], 4, null from workspaces where slug = 'totality'
-on conflict (workspace_id, key) do update set name = excluded.name, tier = excluded.tier, url = excluded.url, access = excluded.access, brands = excluded.brands, reliability = excluded.reliability, notes = excluded.notes;
-insert into sources (workspace_id, key, name, tier, url, access, brands, reliability, notes)
-select id, 'bloomberg', 'Bloomberg', '3', null, 'manual', array['ber','tca']::text[], 4, 'Paywalled. Only with licence.' from workspaces where slug = 'totality'
-on conflict (workspace_id, key) do update set name = excluded.name, tier = excluded.tier, url = excluded.url, access = excluded.access, brands = excluded.brands, reliability = excluded.reliability, notes = excluded.notes;
-insert into sources (workspace_id, key, name, tier, url, access, brands, reliability, notes)
-select id, 'ft', 'Financial Times', '3', null, 'manual', array['ber','tca']::text[], 4, 'Paywalled. Only with licence.' from workspaces where slug = 'totality'
-on conflict (workspace_id, key) do update set name = excluded.name, tier = excluded.tier, url = excluded.url, access = excluded.access, brands = excluded.brands, reliability = excluded.reliability, notes = excluded.notes;
-insert into sources (workspace_id, key, name, tier, url, access, brands, reliability, notes)
-select id, 'the_national', 'The National', '3', null, 'rss', array['ber','tre','tca']::text[], 3, null from workspaces where slug = 'totality'
-on conflict (workspace_id, key) do update set name = excluded.name, tier = excluded.tier, url = excluded.url, access = excluded.access, brands = excluded.brands, reliability = excluded.reliability, notes = excluded.notes;
-insert into sources (workspace_id, key, name, tier, url, access, brands, reliability, notes)
-select id, 'gulf_news', 'Gulf News', '3', null, 'rss', array['ber','tre']::text[], 3, null from workspaces where slug = 'totality'
-on conflict (workspace_id, key) do update set name = excluded.name, tier = excluded.tier, url = excluded.url, access = excluded.access, brands = excluded.brands, reliability = excluded.reliability, notes = excluded.notes;
-insert into sources (workspace_id, key, name, tier, url, access, brands, reliability, notes)
-select id, 'khaleej_times', 'Khaleej Times', '3', null, 'rss', array['ber','tre']::text[], 3, null from workspaces where slug = 'totality'
-on conflict (workspace_id, key) do update set name = excluded.name, tier = excluded.tier, url = excluded.url, access = excluded.access, brands = excluded.brands, reliability = excluded.reliability, notes = excluded.notes;
-insert into sources (workspace_id, key, name, tier, url, access, brands, reliability, notes)
-select id, 'arabian_business', 'Arabian Business', '3', null, 'rss', array['ber','tre','tca']::text[], 3, null from workspaces where slug = 'totality'
-on conflict (workspace_id, key) do update set name = excluded.name, tier = excluded.tier, url = excluded.url, access = excluded.access, brands = excluded.brands, reliability = excluded.reliability, notes = excluded.notes;
-insert into sources (workspace_id, key, name, tier, url, access, brands, reliability, notes)
-select id, 'agbi', 'AGBI', '3', null, 'rss', array['ber','tca']::text[], 3, null from workspaces where slug = 'totality'
-on conflict (workspace_id, key) do update set name = excluded.name, tier = excluded.tier, url = excluded.url, access = excluded.access, brands = excluded.brands, reliability = excluded.reliability, notes = excluded.notes;
-insert into sources (workspace_id, key, name, tier, url, access, brands, reliability, notes)
-select id, 'zawya', 'Zawya', '3', null, 'rss', array['tre','tca']::text[], 3, null from workspaces where slug = 'totality'
-on conflict (workspace_id, key) do update set name = excluded.name, tier = excluded.tier, url = excluded.url, access = excluded.access, brands = excluded.brands, reliability = excluded.reliability, notes = excluded.notes;
-insert into sources (workspace_id, key, name, tier, url, access, brands, reliability, notes)
-select id, 'developer_releases', 'Developer press releases and brochures', '4', null, 'website', array['tre']::text[], 2, 'Interested party. Never repeat prices or sold-out claims as fact.' from workspaces where slug = 'totality'
-on conflict (workspace_id, key) do update set name = excluded.name, tier = excluded.tier, url = excluded.url, access = excluded.access, brands = excluded.brands, reliability = excluded.reliability, notes = excluded.notes;
-insert into sources (workspace_id, key, name, tier, url, access, brands, reliability, notes)
-select id, 'portals', 'Bayut and Property Finder market reports', '4', null, 'website', array['tre']::text[], 2, 'Pending Ber''s decision.' from workspaces where slug = 'totality'
-on conflict (workspace_id, key) do update set name = excluded.name, tier = excluded.tier, url = excluded.url, access = excluded.access, brands = excluded.brands, reliability = excluded.reliability, notes = excluded.notes;
-insert into sources (workspace_id, key, name, tier, url, access, brands, reliability, notes)
-select id, 'competitor_posts', 'Competitor and thought-leader LinkedIn posts', '4', null, 'manual', array['ber','tre','tca']::text[], 1, 'Read for gaps only. Never copied.' from workspaces where slug = 'totality'
-on conflict (workspace_id, key) do update set name = excluded.name, tier = excluded.tier, url = excluded.url, access = excluded.access, brands = excluded.brands, reliability = excluded.reliability, notes = excluded.notes;
-insert into sources (workspace_id, key, name, tier, url, access, brands, reliability, notes)
-select id, 'reelly', 'Reelly off-plan inventory', '4', null, 'mcp', array['tre']::text[], 3, null from workspaces where slug = 'totality'
-on conflict (workspace_id, key) do update set name = excluded.name, tier = excluded.tier, url = excluded.url, access = excluded.access, brands = excluded.brands, reliability = excluded.reliability, notes = excluded.notes;
-insert into sources (workspace_id, key, name, tier, url, access, brands, reliability, notes)
-select id, 'opinion_bank', 'Ber''s approved opinions', 'internal', null, 'internal', array['ber','tre','tca']::text[], 5, null from workspaces where slug = 'totality'
-on conflict (workspace_id, key) do update set name = excluded.name, tier = excluded.tier, url = excluded.url, access = excluded.access, brands = excluded.brands, reliability = excluded.reliability, notes = excluded.notes;
-insert into sources (workspace_id, key, name, tier, url, access, brands, reliability, notes)
-select id, 'totality_deals', 'Totality distressed deals', 'internal', 'https://totalityestates.com/distress-deals-dubai/', 'internal', array['ber','tre']::text[], 4, 'Re-checked against DLD before each post.' from workspaces where slug = 'totality'
-on conflict (workspace_id, key) do update set name = excluded.name, tier = excluded.tier, url = excluded.url, access = excluded.access, brands = excluded.brands, reliability = excluded.reliability, notes = excluded.notes;
-insert into sources (workspace_id, key, name, tier, url, access, brands, reliability, notes)
-select id, 'totality_deal_data', 'Totality anonymised deal data', 'internal', null, 'internal', array['tre','tca']::text[], 4, null from workspaces where slug = 'totality'
-on conflict (workspace_id, key) do update set name = excluded.name, tier = excluded.tier, url = excluded.url, access = excluded.access, brands = excluded.brands, reliability = excluded.reliability, notes = excluded.notes;
-insert into sources (workspace_id, key, name, tier, url, access, brands, reliability, notes)
-select id, 'client_questions', 'Recurring client questions (anonymised)', 'internal', null, 'internal', array['ber','tre','tca']::text[], 3, 'Pending Ber''s decision.' from workspaces where slug = 'totality'
-on conflict (workspace_id, key) do update set name = excluded.name, tier = excluded.tier, url = excluded.url, access = excluded.access, brands = excluded.brands, reliability = excluded.reliability, notes = excluded.notes;
+insert into sources (workspace_id, key, name, tier, url, feed_url, access, brands, reliability, notes)
+select id, 'dld_open_data', 'Dubai Land Department open data', '1', 'https://dubailand.gov.ae/en/open-data/', null, 'download', array['ber','tre','tca']::text[], 5, null from workspaces where slug = 'totality'
+on conflict (workspace_id, key) do update set name = excluded.name, tier = excluded.tier, url = excluded.url, feed_url = excluded.feed_url, access = excluded.access, brands = excluded.brands, reliability = excluded.reliability, notes = excluded.notes;
+insert into sources (workspace_id, key, name, tier, url, feed_url, access, brands, reliability, notes)
+select id, 'dxbinteract', 'DXBinteract', '1', 'https://dxbinteract.com/', null, 'mcp', array['tre','tca']::text[], 4, 'DLD-based. Server API access to confirm.' from workspaces where slug = 'totality'
+on conflict (workspace_id, key) do update set name = excluded.name, tier = excluded.tier, url = excluded.url, feed_url = excluded.feed_url, access = excluded.access, brands = excluded.brands, reliability = excluded.reliability, notes = excluded.notes;
+insert into sources (workspace_id, key, name, tier, url, feed_url, access, brands, reliability, notes)
+select id, 'adrec', 'Abu Dhabi Real Estate Centre and DARI', '1', 'https://www.adrec.gov.ae/', null, 'website', array['tre','tca']::text[], 5, null from workspaces where slug = 'totality'
+on conflict (workspace_id, key) do update set name = excluded.name, tier = excluded.tier, url = excluded.url, feed_url = excluded.feed_url, access = excluded.access, brands = excluded.brands, reliability = excluded.reliability, notes = excluded.notes;
+insert into sources (workspace_id, key, name, tier, url, feed_url, access, brands, reliability, notes)
+select id, 'rera_dld_regulation', 'RERA and DLD regulations', '1', 'https://dubailand.gov.ae/', null, 'website', array['tre']::text[], 5, null from workspaces where slug = 'totality'
+on conflict (workspace_id, key) do update set name = excluded.name, tier = excluded.tier, url = excluded.url, feed_url = excluded.feed_url, access = excluded.access, brands = excluded.brands, reliability = excluded.reliability, notes = excluded.notes;
+insert into sources (workspace_id, key, name, tier, url, feed_url, access, brands, reliability, notes)
+select id, 'dsc', 'Dubai Statistics Center', '1', 'https://www.dsc.gov.ae/', null, 'website', array['ber','tre','tca']::text[], 5, null from workspaces where slug = 'totality'
+on conflict (workspace_id, key) do update set name = excluded.name, tier = excluded.tier, url = excluded.url, feed_url = excluded.feed_url, access = excluded.access, brands = excluded.brands, reliability = excluded.reliability, notes = excluded.notes;
+insert into sources (workspace_id, key, name, tier, url, feed_url, access, brands, reliability, notes)
+select id, 'scad', 'Statistics Centre Abu Dhabi', '1', 'https://www.scad.gov.ae/', null, 'website', array['tre','tca']::text[], 5, null from workspaces where slug = 'totality'
+on conflict (workspace_id, key) do update set name = excluded.name, tier = excluded.tier, url = excluded.url, feed_url = excluded.feed_url, access = excluded.access, brands = excluded.brands, reliability = excluded.reliability, notes = excluded.notes;
+insert into sources (workspace_id, key, name, tier, url, feed_url, access, brands, reliability, notes)
+select id, 'fcsc', 'UAE Federal Competitiveness and Statistics Centre', '1', 'https://fcsc.gov.ae/', null, 'website', array['ber','tca']::text[], 5, null from workspaces where slug = 'totality'
+on conflict (workspace_id, key) do update set name = excluded.name, tier = excluded.tier, url = excluded.url, feed_url = excluded.feed_url, access = excluded.access, brands = excluded.brands, reliability = excluded.reliability, notes = excluded.notes;
+insert into sources (workspace_id, key, name, tier, url, feed_url, access, brands, reliability, notes)
+select id, 'cbuae', 'Central Bank of the UAE', '1', 'https://www.centralbank.ae/', null, 'website', array['ber','tre','tca']::text[], 5, null from workspaces where slug = 'totality'
+on conflict (workspace_id, key) do update set name = excluded.name, tier = excluded.tier, url = excluded.url, feed_url = excluded.feed_url, access = excluded.access, brands = excluded.brands, reliability = excluded.reliability, notes = excluded.notes;
+insert into sources (workspace_id, key, name, tier, url, feed_url, access, brands, reliability, notes)
+select id, 'wam', 'WAM Emirates News Agency', '1', 'https://www.wam.ae/', null, 'rss', array['ber','tre','tca']::text[], 5, null from workspaces where slug = 'totality'
+on conflict (workspace_id, key) do update set name = excluded.name, tier = excluded.tier, url = excluded.url, feed_url = excluded.feed_url, access = excluded.access, brands = excluded.brands, reliability = excluded.reliability, notes = excluded.notes;
+insert into sources (workspace_id, key, name, tier, url, feed_url, access, brands, reliability, notes)
+select id, 'u_ae', 'UAE government portal', '1', 'https://u.ae/', null, 'website', array['ber','tre','tca']::text[], 5, null from workspaces where slug = 'totality'
+on conflict (workspace_id, key) do update set name = excluded.name, tier = excluded.tier, url = excluded.url, feed_url = excluded.feed_url, access = excluded.access, brands = excluded.brands, reliability = excluded.reliability, notes = excluded.notes;
+insert into sources (workspace_id, key, name, tier, url, feed_url, access, brands, reliability, notes)
+select id, 'icp_gdrfa', 'ICP and GDRFA residency rules', '1', 'https://icp.gov.ae/', null, 'website', array['ber','tre']::text[], 5, null from workspaces where slug = 'totality'
+on conflict (workspace_id, key) do update set name = excluded.name, tier = excluded.tier, url = excluded.url, feed_url = excluded.feed_url, access = excluded.access, brands = excluded.brands, reliability = excluded.reliability, notes = excluded.notes;
+insert into sources (workspace_id, key, name, tier, url, feed_url, access, brands, reliability, notes)
+select id, 'difc', 'DIFC', '1', 'https://www.difc.ae/', null, 'website', array['tca']::text[], 5, null from workspaces where slug = 'totality'
+on conflict (workspace_id, key) do update set name = excluded.name, tier = excluded.tier, url = excluded.url, feed_url = excluded.feed_url, access = excluded.access, brands = excluded.brands, reliability = excluded.reliability, notes = excluded.notes;
+insert into sources (workspace_id, key, name, tier, url, feed_url, access, brands, reliability, notes)
+select id, 'adgm', 'ADGM', '1', 'https://www.adgm.com/', null, 'website', array['tca']::text[], 5, null from workspaces where slug = 'totality'
+on conflict (workspace_id, key) do update set name = excluded.name, tier = excluded.tier, url = excluded.url, feed_url = excluded.feed_url, access = excluded.access, brands = excluded.brands, reliability = excluded.reliability, notes = excluded.notes;
+insert into sources (workspace_id, key, name, tier, url, feed_url, access, brands, reliability, notes)
+select id, 'dfsa', 'DFSA', '1', 'https://www.dfsa.ae/', null, 'website', array['tca']::text[], 5, null from workspaces where slug = 'totality'
+on conflict (workspace_id, key) do update set name = excluded.name, tier = excluded.tier, url = excluded.url, feed_url = excluded.feed_url, access = excluded.access, brands = excluded.brands, reliability = excluded.reliability, notes = excluded.notes;
+insert into sources (workspace_id, key, name, tier, url, feed_url, access, brands, reliability, notes)
+select id, 'fsra', 'ADGM FSRA', '1', 'https://www.adgm.com/operating-in-adgm/financial-services-regulatory-authority', null, 'website', array['tca']::text[], 5, null from workspaces where slug = 'totality'
+on conflict (workspace_id, key) do update set name = excluded.name, tier = excluded.tier, url = excluded.url, feed_url = excluded.feed_url, access = excluded.access, brands = excluded.brands, reliability = excluded.reliability, notes = excluded.notes;
+insert into sources (workspace_id, key, name, tier, url, feed_url, access, brands, reliability, notes)
+select id, 'dubai_2040_d33', 'Dubai 2040 Master Plan and D33 Agenda', '1', null, null, 'download', array['ber','tre','tca']::text[], 5, null from workspaces where slug = 'totality'
+on conflict (workspace_id, key) do update set name = excluded.name, tier = excluded.tier, url = excluded.url, feed_url = excluded.feed_url, access = excluded.access, brands = excluded.brands, reliability = excluded.reliability, notes = excluded.notes;
+insert into sources (workspace_id, key, name, tier, url, feed_url, access, brands, reliability, notes)
+select id, 'imf', 'IMF (UAE Article IV', '1', 'https://www.imf.org/', null, 'api', array['ber','tca']::text[], 5, null from workspaces where slug = 'totality'
+on conflict (workspace_id, key) do update set name = excluded.name, tier = excluded.tier, url = excluded.url, feed_url = excluded.feed_url, access = excluded.access, brands = excluded.brands, reliability = excluded.reliability, notes = excluded.notes;
+insert into sources (workspace_id, key, name, tier, url, feed_url, access, brands, reliability, notes)
+select id, 'world_bank', 'World Bank data', '1', 'https://data.worldbank.org/', null, 'api', array['tca']::text[], 5, null from workspaces where slug = 'totality'
+on conflict (workspace_id, key) do update set name = excluded.name, tier = excluded.tier, url = excluded.url, feed_url = excluded.feed_url, access = excluded.access, brands = excluded.brands, reliability = excluded.reliability, notes = excluded.notes;
+insert into sources (workspace_id, key, name, tier, url, feed_url, access, brands, reliability, notes)
+select id, 'knight_frank', 'Knight Frank research and The Wealth Report', '2', 'https://www.knightfrank.com/research', null, 'download', array['tre','tca']::text[], 4, null from workspaces where slug = 'totality'
+on conflict (workspace_id, key) do update set name = excluded.name, tier = excluded.tier, url = excluded.url, feed_url = excluded.feed_url, access = excluded.access, brands = excluded.brands, reliability = excluded.reliability, notes = excluded.notes;
+insert into sources (workspace_id, key, name, tier, url, feed_url, access, brands, reliability, notes)
+select id, 'cbre', 'CBRE UAE market reviews', '2', null, null, 'download', array['tre','tca']::text[], 4, null from workspaces where slug = 'totality'
+on conflict (workspace_id, key) do update set name = excluded.name, tier = excluded.tier, url = excluded.url, feed_url = excluded.feed_url, access = excluded.access, brands = excluded.brands, reliability = excluded.reliability, notes = excluded.notes;
+insert into sources (workspace_id, key, name, tier, url, feed_url, access, brands, reliability, notes)
+select id, 'jll', 'JLL UAE research', '2', null, null, 'download', array['tre','tca']::text[], 4, null from workspaces where slug = 'totality'
+on conflict (workspace_id, key) do update set name = excluded.name, tier = excluded.tier, url = excluded.url, feed_url = excluded.feed_url, access = excluded.access, brands = excluded.brands, reliability = excluded.reliability, notes = excluded.notes;
+insert into sources (workspace_id, key, name, tier, url, feed_url, access, brands, reliability, notes)
+select id, 'savills', 'Savills research', '2', null, null, 'download', array['tre','tca']::text[], 4, null from workspaces where slug = 'totality'
+on conflict (workspace_id, key) do update set name = excluded.name, tier = excluded.tier, url = excluded.url, feed_url = excluded.feed_url, access = excluded.access, brands = excluded.brands, reliability = excluded.reliability, notes = excluded.notes;
+insert into sources (workspace_id, key, name, tier, url, feed_url, access, brands, reliability, notes)
+select id, 'cushman_core', 'Cushman and Wakefield Core', '2', null, null, 'download', array['tre']::text[], 4, null from workspaces where slug = 'totality'
+on conflict (workspace_id, key) do update set name = excluded.name, tier = excluded.tier, url = excluded.url, feed_url = excluded.feed_url, access = excluded.access, brands = excluded.brands, reliability = excluded.reliability, notes = excluded.notes;
+insert into sources (workspace_id, key, name, tier, url, feed_url, access, brands, reliability, notes)
+select id, 'property_monitor', 'Property Monitor', '2', null, null, 'manual', array['tre']::text[], 4, 'Some data paid' from workspaces where slug = 'totality'
+on conflict (workspace_id, key) do update set name = excluded.name, tier = excluded.tier, url = excluded.url, feed_url = excluded.feed_url, access = excluded.access, brands = excluded.brands, reliability = excluded.reliability, notes = excluded.notes;
+insert into sources (workspace_id, key, name, tier, url, feed_url, access, brands, reliability, notes)
+select id, 'valustrat', 'ValuStrat', '2', null, null, 'download', array['tre']::text[], 4, null from workspaces where slug = 'totality'
+on conflict (workspace_id, key) do update set name = excluded.name, tier = excluded.tier, url = excluded.url, feed_url = excluded.feed_url, access = excluded.access, brands = excluded.brands, reliability = excluded.reliability, notes = excluded.notes;
+insert into sources (workspace_id, key, name, tier, url, feed_url, access, brands, reliability, notes)
+select id, 'ubs_wealth', 'UBS Global Wealth and Family Office reports', '2', null, null, 'download', array['tca']::text[], 4, null from workspaces where slug = 'totality'
+on conflict (workspace_id, key) do update set name = excluded.name, tier = excluded.tier, url = excluded.url, feed_url = excluded.feed_url, access = excluded.access, brands = excluded.brands, reliability = excluded.reliability, notes = excluded.notes;
+insert into sources (workspace_id, key, name, tier, url, feed_url, access, brands, reliability, notes)
+select id, 'henley', 'Henley and Partners migration reports', '2', null, null, 'download', array['ber','tca']::text[], 2, 'Methodology disputed. Always label as an estimate.' from workspaces where slug = 'totality'
+on conflict (workspace_id, key) do update set name = excluded.name, tier = excluded.tier, url = excluded.url, feed_url = excluded.feed_url, access = excluded.access, brands = excluded.brands, reliability = excluded.reliability, notes = excluded.notes;
+insert into sources (workspace_id, key, name, tier, url, feed_url, access, brands, reliability, notes)
+select id, 'rating_agencies', 'Fitch', '2', null, null, 'website', array['tca']::text[], 4, null from workspaces where slug = 'totality'
+on conflict (workspace_id, key) do update set name = excluded.name, tier = excluded.tier, url = excluded.url, feed_url = excluded.feed_url, access = excluded.access, brands = excluded.brands, reliability = excluded.reliability, notes = excluded.notes;
+insert into sources (workspace_id, key, name, tier, url, feed_url, access, brands, reliability, notes)
+select id, 'snb_finma', 'Swiss National Bank and FINMA', '2', null, null, 'website', array['tca']::text[], 5, null from workspaces where slug = 'totality'
+on conflict (workspace_id, key) do update set name = excluded.name, tier = excluded.tier, url = excluded.url, feed_url = excluded.feed_url, access = excluded.access, brands = excluded.brands, reliability = excluded.reliability, notes = excluded.notes;
+insert into sources (workspace_id, key, name, tier, url, feed_url, access, brands, reliability, notes)
+select id, 'ai_index', 'Stanford AI Index and UAE AI Office', '2', null, null, 'download', array['ber']::text[], 4, null from workspaces where slug = 'totality'
+on conflict (workspace_id, key) do update set name = excluded.name, tier = excluded.tier, url = excluded.url, feed_url = excluded.feed_url, access = excluded.access, brands = excluded.brands, reliability = excluded.reliability, notes = excluded.notes;
+insert into sources (workspace_id, key, name, tier, url, feed_url, access, brands, reliability, notes)
+select id, 'reuters', 'Reuters', '3', null, null, 'website', array['ber','tre','tca']::text[], 4, null from workspaces where slug = 'totality'
+on conflict (workspace_id, key) do update set name = excluded.name, tier = excluded.tier, url = excluded.url, feed_url = excluded.feed_url, access = excluded.access, brands = excluded.brands, reliability = excluded.reliability, notes = excluded.notes;
+insert into sources (workspace_id, key, name, tier, url, feed_url, access, brands, reliability, notes)
+select id, 'bloomberg', 'Bloomberg', '3', null, null, 'manual', array['ber','tca']::text[], 4, 'Paywalled. Only with licence.' from workspaces where slug = 'totality'
+on conflict (workspace_id, key) do update set name = excluded.name, tier = excluded.tier, url = excluded.url, feed_url = excluded.feed_url, access = excluded.access, brands = excluded.brands, reliability = excluded.reliability, notes = excluded.notes;
+insert into sources (workspace_id, key, name, tier, url, feed_url, access, brands, reliability, notes)
+select id, 'ft', 'Financial Times', '3', null, null, 'manual', array['ber','tca']::text[], 4, 'Paywalled. Only with licence.' from workspaces where slug = 'totality'
+on conflict (workspace_id, key) do update set name = excluded.name, tier = excluded.tier, url = excluded.url, feed_url = excluded.feed_url, access = excluded.access, brands = excluded.brands, reliability = excluded.reliability, notes = excluded.notes;
+insert into sources (workspace_id, key, name, tier, url, feed_url, access, brands, reliability, notes)
+select id, 'the_national', 'The National', '3', null, null, 'rss', array['ber','tre','tca']::text[], 3, null from workspaces where slug = 'totality'
+on conflict (workspace_id, key) do update set name = excluded.name, tier = excluded.tier, url = excluded.url, feed_url = excluded.feed_url, access = excluded.access, brands = excluded.brands, reliability = excluded.reliability, notes = excluded.notes;
+insert into sources (workspace_id, key, name, tier, url, feed_url, access, brands, reliability, notes)
+select id, 'gulf_news', 'Gulf News', '3', null, null, 'rss', array['ber','tre']::text[], 3, null from workspaces where slug = 'totality'
+on conflict (workspace_id, key) do update set name = excluded.name, tier = excluded.tier, url = excluded.url, feed_url = excluded.feed_url, access = excluded.access, brands = excluded.brands, reliability = excluded.reliability, notes = excluded.notes;
+insert into sources (workspace_id, key, name, tier, url, feed_url, access, brands, reliability, notes)
+select id, 'khaleej_times', 'Khaleej Times', '3', null, null, 'rss', array['ber','tre']::text[], 3, null from workspaces where slug = 'totality'
+on conflict (workspace_id, key) do update set name = excluded.name, tier = excluded.tier, url = excluded.url, feed_url = excluded.feed_url, access = excluded.access, brands = excluded.brands, reliability = excluded.reliability, notes = excluded.notes;
+insert into sources (workspace_id, key, name, tier, url, feed_url, access, brands, reliability, notes)
+select id, 'arabian_business', 'Arabian Business', '3', null, null, 'rss', array['ber','tre','tca']::text[], 3, null from workspaces where slug = 'totality'
+on conflict (workspace_id, key) do update set name = excluded.name, tier = excluded.tier, url = excluded.url, feed_url = excluded.feed_url, access = excluded.access, brands = excluded.brands, reliability = excluded.reliability, notes = excluded.notes;
+insert into sources (workspace_id, key, name, tier, url, feed_url, access, brands, reliability, notes)
+select id, 'agbi', 'AGBI', '3', null, null, 'rss', array['ber','tca']::text[], 3, null from workspaces where slug = 'totality'
+on conflict (workspace_id, key) do update set name = excluded.name, tier = excluded.tier, url = excluded.url, feed_url = excluded.feed_url, access = excluded.access, brands = excluded.brands, reliability = excluded.reliability, notes = excluded.notes;
+insert into sources (workspace_id, key, name, tier, url, feed_url, access, brands, reliability, notes)
+select id, 'zawya', 'Zawya', '3', null, null, 'rss', array['tre','tca']::text[], 3, null from workspaces where slug = 'totality'
+on conflict (workspace_id, key) do update set name = excluded.name, tier = excluded.tier, url = excluded.url, feed_url = excluded.feed_url, access = excluded.access, brands = excluded.brands, reliability = excluded.reliability, notes = excluded.notes;
+insert into sources (workspace_id, key, name, tier, url, feed_url, access, brands, reliability, notes)
+select id, 'developer_releases', 'Developer press releases and brochures', '4', null, null, 'website', array['tre']::text[], 2, 'Interested party. Never repeat prices or sold-out claims as fact.' from workspaces where slug = 'totality'
+on conflict (workspace_id, key) do update set name = excluded.name, tier = excluded.tier, url = excluded.url, feed_url = excluded.feed_url, access = excluded.access, brands = excluded.brands, reliability = excluded.reliability, notes = excluded.notes;
+insert into sources (workspace_id, key, name, tier, url, feed_url, access, brands, reliability, notes)
+select id, 'portals', 'Bayut and Property Finder market reports', '4', null, null, 'website', array['tre']::text[], 2, 'Pending Ber''s decision.' from workspaces where slug = 'totality'
+on conflict (workspace_id, key) do update set name = excluded.name, tier = excluded.tier, url = excluded.url, feed_url = excluded.feed_url, access = excluded.access, brands = excluded.brands, reliability = excluded.reliability, notes = excluded.notes;
+insert into sources (workspace_id, key, name, tier, url, feed_url, access, brands, reliability, notes)
+select id, 'competitor_posts', 'Competitor and thought-leader LinkedIn posts', '4', null, null, 'manual', array['ber','tre','tca']::text[], 1, 'Read for gaps only. Never copied.' from workspaces where slug = 'totality'
+on conflict (workspace_id, key) do update set name = excluded.name, tier = excluded.tier, url = excluded.url, feed_url = excluded.feed_url, access = excluded.access, brands = excluded.brands, reliability = excluded.reliability, notes = excluded.notes;
+insert into sources (workspace_id, key, name, tier, url, feed_url, access, brands, reliability, notes)
+select id, 'reelly', 'Reelly off-plan inventory', '4', null, null, 'mcp', array['tre']::text[], 3, null from workspaces where slug = 'totality'
+on conflict (workspace_id, key) do update set name = excluded.name, tier = excluded.tier, url = excluded.url, feed_url = excluded.feed_url, access = excluded.access, brands = excluded.brands, reliability = excluded.reliability, notes = excluded.notes;
+insert into sources (workspace_id, key, name, tier, url, feed_url, access, brands, reliability, notes)
+select id, 'opinion_bank', 'Ber''s approved opinions', 'internal', null, null, 'internal', array['ber','tre','tca']::text[], 5, null from workspaces where slug = 'totality'
+on conflict (workspace_id, key) do update set name = excluded.name, tier = excluded.tier, url = excluded.url, feed_url = excluded.feed_url, access = excluded.access, brands = excluded.brands, reliability = excluded.reliability, notes = excluded.notes;
+insert into sources (workspace_id, key, name, tier, url, feed_url, access, brands, reliability, notes)
+select id, 'totality_deals', 'Totality distressed deals', 'internal', 'https://totalityestates.com/distress-deals-dubai/', null, 'internal', array['ber','tre']::text[], 4, 'Re-checked against DLD before each post.' from workspaces where slug = 'totality'
+on conflict (workspace_id, key) do update set name = excluded.name, tier = excluded.tier, url = excluded.url, feed_url = excluded.feed_url, access = excluded.access, brands = excluded.brands, reliability = excluded.reliability, notes = excluded.notes;
+insert into sources (workspace_id, key, name, tier, url, feed_url, access, brands, reliability, notes)
+select id, 'totality_deal_data', 'Totality anonymised deal data', 'internal', null, null, 'internal', array['tre','tca']::text[], 4, null from workspaces where slug = 'totality'
+on conflict (workspace_id, key) do update set name = excluded.name, tier = excluded.tier, url = excluded.url, feed_url = excluded.feed_url, access = excluded.access, brands = excluded.brands, reliability = excluded.reliability, notes = excluded.notes;
+insert into sources (workspace_id, key, name, tier, url, feed_url, access, brands, reliability, notes)
+select id, 'client_questions', 'Recurring client questions (anonymised)', 'internal', null, null, 'internal', array['ber','tre','tca']::text[], 3, 'Pending Ber''s decision.' from workspaces where slug = 'totality'
+on conflict (workspace_id, key) do update set name = excluded.name, tier = excluded.tier, url = excluded.url, feed_url = excluded.feed_url, access = excluded.access, brands = excluded.brands, reliability = excluded.reliability, notes = excluded.notes;
+insert into accounts (workspace_id, brand_id, platform, display_name)
+select w.id, b.id, 'linkedin_member', 'Ber Mitchell' from workspaces w join brands b on b.workspace_id = w.id
+where w.slug = 'totality' and b.slug = 'ber'
+  and not exists (select 1 from accounts a where a.brand_id = b.id and a.platform = 'linkedin_member');
+insert into accounts (workspace_id, brand_id, platform, display_name)
+select w.id, b.id, 'linkedin_org', 'Totality Capital Advisory' from workspaces w join brands b on b.workspace_id = w.id
+where w.slug = 'totality' and b.slug = 'tca'
+  and not exists (select 1 from accounts a where a.brand_id = b.id and a.platform = 'linkedin_org');
+insert into accounts (workspace_id, brand_id, platform, display_name)
+select w.id, b.id, 'linkedin_org', 'Totality Real Estate' from workspaces w join brands b on b.workspace_id = w.id
+where w.slug = 'totality' and b.slug = 'tre'
+  and not exists (select 1 from accounts a where a.brand_id = b.id and a.platform = 'linkedin_org');
 commit;
