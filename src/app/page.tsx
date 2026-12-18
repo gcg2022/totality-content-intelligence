@@ -1,77 +1,89 @@
-import { loadBrands, loadRegistry } from "@/lib/config";
-import { SCHEDULE, TIMEZONE } from "@/worker/schedule";
+import { Suspense } from "react";
+import Link from "next/link";
+import { connection } from "next/server";
+import { listItems, publishingPaused } from "@/lib/db/content";
+import { loadRegistry } from "@/lib/config";
+import { togglePause } from "./actions";
+import { BrandDot, dubaiTime, Loading, Nav, StatusBadge } from "@/components/ui";
 
-const BRAND_COLOUR: Record<string, string> = { ber: "#4F7BE8", tre: "#3E9886", tca: "#B08D57" };
-const TIER_LABEL: Record<string, string> = {
-  "1": "Official and primary",
-  "2": "Institutional research",
-  "3": "News (event detection)",
-  "4": "Signals only",
-  internal: "Internal",
-};
-
-export default function Home() {
-  const brands = loadBrands();
-  const registry = loadRegistry();
-  const byTier = Object.entries(
-    registry.sources.reduce<Record<string, number>>((acc, s) => ({ ...acc, [s.tier]: (acc[s.tier] ?? 0) + 1 }), {}),
+export default function Overview() {
+  return (
+    <>
+      <Nav />
+      <main className="mx-auto max-w-6xl px-6 py-10">
+        <Suspense fallback={<Loading />}><OverviewData /></Suspense>
+      </main>
+    </>
   );
+}
+
+async function OverviewData() {
+  await connection();
+  const [items, paused] = await Promise.all([listItems(), publishingPaused()]);
+  const registry = loadRegistry();
+  const count = (s: string) => items.filter((i) => i.status === s).length;
+  const waiting = items.filter((i) => i.status === "awaiting_approval").slice(0, 8);
+  const upcoming = items.filter((i) => ["approved", "scheduled"].includes(i.status)).slice(0, 8);
+  const tiles: [string, number][] = [
+    ["Planned", items.filter((i) => !["rejected", "published", "performance_review"].includes(i.status)).length],
+    ["Awaiting approval", count("awaiting_approval")],
+    ["Scheduled", count("scheduled")],
+    ["Published", count("published") + count("performance_review")],
+  ];
 
   return (
-    <main className="mx-auto max-w-5xl px-6 py-12 space-y-12">
-      <header>
-        <p className="text-sm tracking-[0.3em] text-[#C9A96E]">TOTALITY</p>
-        <h1 className="text-3xl font-semibold mt-1">Content Intelligence</h1>
-        <p className="text-slate-400 mt-2">
-          Foundation build. Configuration below is read live from the repository. No content, analytics or
-          publishing yet; LinkedIn publishing is simulated until API approval.
-        </p>
-      </header>
-
-      <section>
-        <h2 className="text-lg font-semibold mb-4">Brands</h2>
-        <div className="grid gap-4 md:grid-cols-3">
-          {brands.map((b) => (
-            <div key={b.slug} className="rounded-lg border border-slate-700 p-5" style={{ borderTopColor: BRAND_COLOUR[b.slug], borderTopWidth: 4 }}>
-              <h3 className="font-semibold">{b.name}</h3>
-              <p className="text-sm text-slate-400 mt-1">{b.kind === "personal" ? "Personal profile" : "Company page"}</p>
-              <p className="text-sm mt-3">
-                {b.cadence_start.posts_per_week} posts a week, {b.cadence_start.articles_per_month} articles a month
-              </p>
-              <p className="text-sm text-slate-400 mt-2">Goal: {b.conversion_goal}</p>
-            </div>
-          ))}
+    <div className="space-y-10">
+      <div className="flex items-start justify-between gap-6">
+        <div>
+          <h1 className="text-2xl font-semibold">Overview</h1>
+          <p className="text-slate-400 text-sm mt-1">
+            Publishing mode: {process.env.PUBLISHING_MODE === "live" ? "live" : "simulated (nothing reaches LinkedIn)"} ·
+            Source registry: {registry.status}
+          </p>
         </div>
-      </section>
+        <form action={togglePause}>
+          <input type="hidden" name="paused" value={String(!paused)} />
+          <button className={`rounded-md px-4 py-2 text-sm font-semibold ${paused ? "bg-emerald-600" : "bg-rose-700"}`}>
+            {paused ? "Resume publishing" : "Pause all publishing"}
+          </button>
+        </form>
+      </div>
+      {paused && <p className="rounded-md bg-rose-900/40 border border-rose-700 px-4 py-3 text-sm">Publishing is paused. Nothing will go out until you resume.</p>}
 
-      <section>
-        <h2 className="text-lg font-semibold mb-1">Source registry</h2>
-        <p className="text-sm text-slate-400 mb-4">
-          {registry.sources.length} sources, status: {registry.status === "draft" ? "draft, awaiting agreement" : "agreed"}
-        </p>
-        <table className="w-full text-sm">
-          <tbody>
-            {byTier.map(([tier, n]) => (
-              <tr key={tier} className="border-b border-slate-800">
-                <td className="py-2">{TIER_LABEL[tier]}</td>
-                <td className="py-2 text-right tabular-nums">{n}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </section>
+      <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+        {tiles.map(([label, n]) => (
+          <div key={label} className="rounded-lg border border-slate-800 p-5">
+            <p className="text-sm text-slate-400">{label}</p>
+            <p className="text-3xl font-semibold mt-2 tabular-nums">{n}</p>
+          </div>
+        ))}
+      </div>
 
-      <section>
-        <h2 className="text-lg font-semibold mb-4">Operating schedule ({TIMEZONE})</h2>
-        <ul className="space-y-2 text-sm">
-          {SCHEDULE.map((j) => (
-            <li key={j.name} className="flex gap-4">
-              <code className="text-[#C9A96E] w-32 shrink-0">{j.cron}</code>
-              <span>{j.description}</span>
+      <div className="grid md:grid-cols-2 gap-8">
+        <ItemList title="Waiting for you" items={waiting} empty="Nothing waiting for approval." />
+        <ItemList title="Coming up" items={upcoming} empty="Nothing approved or scheduled yet." />
+      </div>
+    </div>
+  );
+}
+
+function ItemList({ title, items, empty }: { title: string; items: Awaited<ReturnType<typeof listItems>>; empty: string }) {
+  return (
+    <section>
+      <h2 className="font-semibold mb-3">{title}</h2>
+      {items.length === 0 ? <p className="text-sm text-slate-500">{empty}</p> : (
+        <ul className="divide-y divide-slate-800">
+          {items.map((i) => (
+            <li key={i.id} className="py-3">
+              <Link href={`/content/${i.id}`} className="block hover:bg-slate-900/50 -mx-2 px-2 rounded">
+                <div className="flex items-center gap-3"><BrandDot brand={i.brand} /><StatusBadge status={i.status} />
+                  <span className="text-xs text-slate-500 ml-auto">{dubaiTime(i.scheduled_for)}</span></div>
+                <p className="mt-1 text-sm">{i.working_title}</p>
+              </Link>
             </li>
           ))}
         </ul>
-      </section>
-    </main>
+      )}
+    </section>
   );
 }

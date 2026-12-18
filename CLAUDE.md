@@ -11,7 +11,8 @@ so every table carries `workspace_id`.
 - `npm run typecheck` and `npm run lint`
 - `npm run build`: Next.js production build
 - `npm run seed:build`: regenerate `supabase/seed.sql` from `config/`
-- `npm run worker`: print the schedule (jobs arrive in Step 3)
+- `npm run worker`: run the schedule. `npm run worker -- print` shows it, `npm run worker -- run <job>` runs one job now
+- `TEST_DATABASE_URL=postgresql://... npm test`: also runs the Postgres integration tests
 
 ## Where things live
 
@@ -22,6 +23,10 @@ so every table carries `workspace_id`.
 - `supabase/migrations/`: schema. `supabase/seed.sql` is generated, never hand-edited.
 - `src/lib/editor/lint.ts`: deterministic blocking checks.
 - `src/lib/content/lifecycle.ts`: status machine and approval-by-hash.
+- `src/lib/ai/claude.ts`: the only way to call Claude (budget check, structured output, cost log).
+- `src/lib/workflows/`: planner, writer, editor, research scan, deals readout, publish.
+- `src/worker/`: schedule, cron matching, once-per-slot job runner.
+- `src/app/`: approval dashboard (queue, studio, calendar, knowledge).
 - `docs/`: architecture, decisions, progress.
 
 ## Rules that must never be broken

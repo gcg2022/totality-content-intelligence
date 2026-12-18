@@ -30,9 +30,20 @@ on conflict (workspace_id, slug) do update set name = excluded.name, config = ex
 
 for (const s of registry.sources) {
   lines.push(
-    `insert into sources (workspace_id, key, name, tier, url, access, brands, reliability, notes)
-select id, ${q(s.key)}, ${q(s.name)}, ${q(s.tier)}, ${q(s.url)}, ${q(s.access)}, ${arr(s.brands)}, ${s.reliability}, ${q(s.notes)} from workspaces where slug = 'totality'
-on conflict (workspace_id, key) do update set name = excluded.name, tier = excluded.tier, url = excluded.url, access = excluded.access, brands = excluded.brands, reliability = excluded.reliability, notes = excluded.notes;`,
+    `insert into sources (workspace_id, key, name, tier, url, feed_url, access, brands, reliability, notes)
+select id, ${q(s.key)}, ${q(s.name)}, ${q(s.tier)}, ${q(s.url)}, ${q(s.feed)}, ${q(s.access)}, ${arr(s.brands)}, ${s.reliability}, ${q(s.notes)} from workspaces where slug = 'totality'
+on conflict (workspace_id, key) do update set name = excluded.name, tier = excluded.tier, url = excluded.url, feed_url = excluded.feed_url, access = excluded.access, brands = excluded.brands, reliability = excluded.reliability, notes = excluded.notes;`,
+  );
+}
+
+// One LinkedIn account row per brand. can_publish stays false and external_id
+// empty until the LinkedIn app is approved and Ber connects each account.
+for (const b of brands) {
+  lines.push(
+    `insert into accounts (workspace_id, brand_id, platform, display_name)
+select w.id, b.id, ${q(b.account)}, ${q(b.name)} from workspaces w join brands b on b.workspace_id = w.id
+where w.slug = 'totality' and b.slug = ${q(b.slug)}
+  and not exists (select 1 from accounts a where a.brand_id = b.id and a.platform = ${q(b.account)});`,
   );
 }
 

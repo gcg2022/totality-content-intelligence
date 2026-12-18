@@ -8,6 +8,9 @@
 # internal      Ber's opinions, Totality data: publishable after approval
 #
 # access: api | rss | download | website | mcp | manual | internal
+# feed:   RSS/Atom URL for the daily research scan. Add one only after checking it
+#         returns a valid feed from the production server. Sources without a feed
+#         are skipped by the scan.
 # brands: ber | tre | tca
 status: draft
 

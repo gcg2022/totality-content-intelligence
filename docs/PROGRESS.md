@@ -10,8 +10,26 @@
 - Known: Next.js warns that reading config from disk traces the whole project; goes away
   when pages read from the database in Step 3.
 
+## 2026-12-18 (Step 3)
+- Approval dashboard: sign-in, overview with publishing pause, queue with bulk approve,
+  content studio (LinkedIn preview with image, edit, sources, checks, approve, revise,
+  reject, reschedule), month calendar in Dubai time, knowledge page (questions for Ber,
+  writing samples).
+- Claude client: budget check per workflow before every call, structured output,
+  refusal fallbacks, cached system prompts, tokens and cost in agent_runs.
+- Workflows: monthly planner (slots from cadence in code, topics from Opus), writer
+  (Opus for Ber and articles, Sonnet for company posts), editor (Opus, findings stored
+  as checks, blocked drafts go back once), research scan (RSS + Haiku triage), deals
+  sync (JSON/CSV import) and Monday readout with a PNG card drawn by code, simulated
+  publishing with idempotency and the pause switch.
+- Worker: cron in Dubai time, each job once per slot (job_runs table).
+- Tests: 48 passing, including Postgres integration tests with a fake Claude client.
+- Not yet: image generation for non-deals visuals, metrics collection, reports,
+  live LinkedIn publishing, website backend adapter for deals.
+
 ## Waiting on Ber
-- GitHub repo `totality-content-intelligence` to push to
+- A company Anthropic API key, set as a secret on the server (never in chat)
+- RSS feed URLs to confirm from the server (none are set in `config/sources.yaml` yet)
 - LinkedIn exports, writing samples, reference photos, brand assets
 - Where the distressed deals data lives; Trakheesi permits per deal
 - Source registry answers; Totality Capital regulatory confirmation
