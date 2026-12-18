@@ -41,7 +41,7 @@
   deals backend adapter, object storage.
 
 ## Waiting on Ber
-- Approval to rent the VPS and Supabase plan (about USD 40 to 60 a month)
+- Approval to rent the VPS (about USD 10 to 15 a month with Postgres on the server; Supabase Pro would add USD 25)
 - LinkedIn analytics exports for all three accounts
 - Choice of image service for photos and illustrations, if any
 - A company Anthropic API key, set as a secret on the server (never in chat)
