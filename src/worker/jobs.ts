@@ -6,6 +6,8 @@ import { runItem } from "../lib/workflows/editor";
 import { planMonth } from "../lib/workflows/planner";
 import { publishDue } from "../lib/workflows/publish";
 import { researchScan } from "../lib/workflows/research";
+import { buildReport } from "../lib/workflows/reports";
+import { notify } from "../lib/integrations/telegram";
 import { nextDubaiMonth } from "./cron";
 
 export type JobResult = { status: "succeeded" | "skipped"; detail: Record<string, unknown> };
@@ -39,7 +41,24 @@ export const HANDLERS: Record<string, Handler> = {
   "weekly-prep": weeklyPrep,
   "deals-readout": async (now) => ok(await weeklyReadout(now)),
   "monthly-plan": async (now) => ok({ month: nextDubaiMonth(now), created: await planMonth(nextDubaiMonth(now)) }),
-  "month-end-report": async () => skip("Reporting arrives in Step 4."),
+  "month-end-report": async (now) => {
+    const r = await buildReport("monthly", now);
+    await notify(`Monthly report for ${r.start.slice(0, 7)} is ready in the dashboard${r.narrative ? "" : " (numbers only)"}.`);
+    return ok(r);
+  },
+  "weekly-report": async (now) => {
+    const r = await buildReport("weekly", now);
+    await notify(`Weekly report (${r.start} to ${r.end}) is ready in the dashboard${r.narrative ? "" : " (numbers only)"}.`);
+    return ok(r);
+  },
+  "approval-digest": async () => {
+    const waiting = await listItems({ status: ["awaiting_approval"] });
+    const questions = await q<{ n: number }>("select count(*)::int as n from opinions o join workspaces w on w.id = o.workspace_id where w.slug = coalesce(current_setting('tci.workspace', true), 'totality') and o.status = 'asked'");
+    if (!waiting.length && !questions[0].n) return skip("nothing waiting");
+    const lines = waiting.slice(0, 10).map((i) => `${i.content_code}: ${i.working_title}`);
+    const sent = await notify([`${waiting.length} waiting for your approval, ${questions[0].n} questions for you.`, ...lines].join("\n"));
+    return ok({ waiting: waiting.length, questions: questions[0].n, telegram: sent });
+  },
 };
 
 /**
@@ -61,6 +80,7 @@ export async function runJob(job: string, slot: Date, now = new Date()): Promise
     return res;
   } catch (e) {
     await q("update job_runs set status = 'failed', detail = $2, finished_at = now() where id = $1", [claimed[0].id, JSON.stringify({ error: String(e).slice(0, 2000) })]);
+    await notify(`Job ${job} failed: ${String(e).slice(0, 300)}`);
     throw e;
   }
 }

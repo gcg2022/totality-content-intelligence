@@ -3,7 +3,7 @@ import { join } from "node:path";
 import { stringify } from "yaml";
 import { loadBrands, loadWritingRules, type Brand } from "../config";
 
-export type PromptName = "writer" | "editor" | "planner" | "research";
+export type PromptName = "writer" | "editor" | "planner" | "research" | "reporter";
 
 /**
  * Renders a system prompt from prompts/<name>.md. The output depends only on

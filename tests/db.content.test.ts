@@ -23,7 +23,7 @@ describe.skipIf(!admin)("content repository (postgres)", () => {
     const db = new Client({ connectionString: process.env.DATABASE_URL });
     await db.connect();
     await db.query(readFileSync("supabase/migrations/0001_init.sql", "utf8"));
-    for (const m of ["0002_step3.sql"]) {
+    for (const m of ["0002_step3.sql", "0003_step4.sql"]) {
       try { await db.query(readFileSync(`supabase/migrations/${m}`, "utf8")); } catch (e) { if ((e as NodeJS.ErrnoException).code !== "ENOENT") throw e; }
     }
     await db.query(readFileSync("supabase/seed.sql", "utf8"));

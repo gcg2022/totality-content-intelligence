@@ -27,6 +27,23 @@ vi.mock("../src/lib/ai/claude", () => ({
         })),
       };
     }
+    if (args.workflow === "reporter") {
+      // the first attempt invents a number; the check must reject it
+      const bad = !(globalThis as { __reported?: boolean }).__reported;
+      (globalThis as { __reported?: boolean }).__reported = true;
+      return { actions: ["Answer the open questions"], what_happened: bad ? "Impressions rose 37%." : "One post was published, in simulated mode.", what_worked: "Not enough data yet.", next_week_or_month: "Import the LinkedIn exports." };
+    }
+    if (args.user.includes('"category": "data_card_test"')) {
+      return {
+        hook: "Two areas, two very different years.", headline: null,
+        body: "Two areas, two very different years. Business Bay prices rose 12% and JVC rose 8%.",
+        citations: [
+          { source_key: "dld_open_data", claim: "Business Bay prices", figure: "12%", period_covered: "2026", research_id: null },
+          { source_key: "dld_open_data", claim: "JVC prices", figure: "8%", period_covered: "2026", research_id: null },
+        ],
+        questions_for_ber: [], visual_brief: { kind: "data_card", description: "price change by area", data: [{ label: "Business Bay", value: "12%" }, { label: "JVC", value: "8%" }] },
+      };
+    }
     if (args.workflow === "editor") return { findings: [{ check: "humanize", severity: "info", detail: "Reads fine." }], summary: "Ready for Ber." };
     if (args.user.includes("totality_deals")) {
       return {
@@ -57,7 +74,7 @@ describe.skipIf(!admin)("content pipeline (postgres, fake Claude)", () => {
     process.env.STORAGE_DIR = storage;
     const db = new Client({ connectionString: process.env.DATABASE_URL });
     await db.connect();
-    for (const f of ["0001_init.sql", "0002_step3.sql"]) await db.query(readFileSync(`supabase/migrations/${f}`, "utf8"));
+    for (const f of ["0001_init.sql", "0002_step3.sql", "0003_step4.sql"]) await db.query(readFileSync(`supabase/migrations/${f}`, "utf8"));
     await db.query(readFileSync("supabase/seed.sql", "utf8"));
     await db.end();
   });
@@ -143,5 +160,50 @@ describe.skipIf(!admin)("content pipeline (postgres, fake Claude)", () => {
     const slot = new Date("2027-01-01T06:00:00Z");
     expect((await runJob("metrics-collect", slot))?.status).toBe("skipped");
     expect(await runJob("metrics-collect", slot)).toBeNull();
+  });
+
+  it("draws a data card for a text post from its cited figures and sends it for approval", async () => {
+    const content = await import("../src/lib/db/content");
+    const { runItem } = await import("../src/lib/workflows/editor");
+    const item = await content.createItem({ brand: "tre", format: "text", category: "data_card_test", workingTitle: "Area price change", scheduledFor: "2027-01-12T08:00:00Z" });
+    const out = await runItem(item.id);
+    expect(out?.route).toBe("awaiting_approval");
+    const after = await content.getItem(item.id);
+    expect(after.format).toBe("image");
+    const assets = await content.getAssets(item.id);
+    expect(assets).toHaveLength(1);
+    expect(assets[0].kind).toBe("chart");
+    expect(existsSync(assets[0].storage_path)).toBe(true);
+    await content.approve(item.id, "user:ber");
+  });
+
+  it("imports a LinkedIn export twice without double counting, and credits a lead by content code", async () => {
+    const { importExport, brandStats } = await import("../src/lib/workflows/analytics");
+    const { addLead } = await import("../src/lib/workflows/leads");
+    const content = await import("../src/lib/db/content");
+    const csv = "Post URL,Post publish date,Impressions,Reactions,Comments,Reposts\nhttps://www.linkedin.com/feed/update/urn:li:activity:1,12/15/2026,1000,30,5,5\nhttps://www.linkedin.com/feed/update/urn:li:activity:2,12/16/2026,3000,,,\n";
+    expect((await importExport("ber", "posts.csv", Buffer.from(csv), "user:ber")).posts).toBe(2);
+    await importExport("ber", "posts.csv", Buffer.from(csv.replace("3000,,,", "3200,,,")), "user:ber");
+    const ber = (await brandStats("2026-12-14", "2026-12-21")).find((s) => s.brand === "ber")!;
+    expect(ber.posts).toBe(2);
+    expect(ber.medianImpressions).toBe(2100);
+    expect(ber.engagementRatePct).toBe(4); // (30+5+5)/1000; the post without reactions is left out
+
+    const [item] = await content.listItems({ brand: "ber" });
+    const lead = await addLead({ brand: "ber", channel: "whatsapp", utmContent: item.content_code.toLowerCase() }, "user:ber");
+    expect(lead.attributedTo).toBe(item.content_code);
+    expect((await addLead({ channel: "form", utmContent: "BER-1999-01-001" }, "user:ber")).attributedTo).toBeNull();
+  });
+
+  it("builds a report whose summary only uses numbers from the data", async () => {
+    const { buildReport, listReports } = await import("../src/lib/workflows/reports");
+    const r = await buildReport("weekly", new Date("2026-12-21T04:30:00Z"));
+    expect(r).toMatchObject({ start: "2026-12-14", end: "2026-12-21", narrative: true });
+    const [saved] = await listReports();
+    expect(saved.narrative).not.toContain("37");
+    expect(saved.data.linkedin.by_brand.find((b) => b.brand === "ber")?.posts).toBe(2);
+    // the two leads above were logged now; count them only if now falls in that week
+    const inWeek = Date.now() >= Date.parse("2026-12-14T00:00:00+04:00") && Date.now() < Date.parse("2026-12-21T00:00:00+04:00");
+    expect(saved.data.leads.reduce((a, l) => a + l.leads, 0)).toBe(inWeek ? 2 : 0);
   });
 });

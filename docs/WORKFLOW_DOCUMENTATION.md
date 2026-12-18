@@ -32,6 +32,9 @@ it back. Publishing stops when `workspaces.publishing_paused` is true.
 | 25th, 09:00 | monthly-plan | `planner.ts`: slots from each brand's cadence (code), topics from Opus. Items start as `idea`. Ber's Mondays are kept for the deals readout. Runs once per brand per month. |
 | Daily 06:00 | research-scan | `research.ts`: reads `feed_url` sources, stores new items once per URL, Haiku rates relevance and angles per brand. |
 | Sunday 09:00 | weekly-prep | Drafts and reviews every item due in the next 8 days. |
+| Daily 08:00 | approval-digest | Telegram message to Ber: items awaiting approval and open questions. |
+| Sunday 08:30 | weekly-report | Last week (Mon to Sun) in numbers, plus a summary. |
+| 1st, 10:00 | month-end-report | Last month, same method. |
 | Every 5 min | publish-due | `publish.ts`: scheduled items whose time has come, only if the approved hash matches. Simulated until Ber's go-ahead. Articles and newsletters are left for manual posting. |
 
 Draft then review (`editor.ts` `runItem`):
@@ -43,8 +46,22 @@ Draft then review (`editor.ts` `runItem`):
 3. Lint runs on save. The editor reviews and its findings are stored as checks.
 4. Any blocking finding sends it back to the writer once, with the findings. A
    placeholder for Ber is the exception: that draft goes to him.
-5. Text formats go to `awaiting_approval`. Visual formats wait in
-   `creative_production` until their image is attached; approval refuses them without one.
+5. Creative step (`creative.ts`): if the writer proposed a data card and every value on
+   it is a figure the post cites, the card is drawn by code and attached as a new
+   version (a text post becomes an image post). Otherwise text posts go straight to
+   approval, and image posts wait for Ber to upload an image in the studio. Approval
+   refuses a visual post without its image.
+
+## Measurement (Step 4)
+
+- Analytics: Ber uploads LinkedIn's .xlsx export per account. Columns are matched by
+  name; the import lists the columns it ignored. Re-imports update in place and never
+  wipe a number with a blank. Nothing is estimated.
+- Leads: logged on the Leads page. A lead is credited to a post only when its
+  `utm_content` is that post's content code.
+- Reports: numbers are computed in SQL and stored with the report. The summary is
+  written by Sonnet from those numbers; any number in it that is not in the data
+  rejects it (one retry), and the report is kept as numbers only.
 
 Each job runs at most once per scheduled minute (`job_runs`), so a restart or a second
 worker cannot double-run it. Run one by hand: `npm run worker -- run research-scan`.

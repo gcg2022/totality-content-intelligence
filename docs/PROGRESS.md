@@ -27,7 +27,23 @@
 - Not yet: image generation for non-deals visuals, metrics collection, reports,
   live LinkedIn publishing, website backend adapter for deals.
 
+## 2026-12-19 (Step 4)
+- Analytics page: upload LinkedIn exports (.xlsx or .csv) per account; per-post and
+  daily follower numbers; median impressions, engagement rate, top posts.
+- Leads page with attribution by content code.
+- Weekly and monthly reports with a number check on the written summary.
+- Data cards drawn by code from cited figures; image upload in the studio.
+- Telegram alerts (daily approval digest, job failures, reports), off until configured.
+- Dockerfile, docker-compose with Caddy, migration runner, deployment guide. The image
+  was not built here (no Docker daemon in this environment).
+- Tests: 62 passing with Postgres.
+- Not yet: generated photos or illustrations, LinkedIn API metrics, live publishing,
+  deals backend adapter, object storage.
+
 ## Waiting on Ber
+- Approval to rent the VPS and Supabase plan (about USD 40 to 60 a month)
+- LinkedIn analytics exports for all three accounts
+- Choice of image service for photos and illustrations, if any
 - A company Anthropic API key, set as a secret on the server (never in chat)
 - RSS feed URLs to confirm from the server (none are set in `config/sources.yaml` yet)
 - LinkedIn exports, writing samples, reference photos, brand assets

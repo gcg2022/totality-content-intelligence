@@ -6,6 +6,7 @@ import { advance, getChecks, getCitations, getItem } from "../db/content";
 import { approvedOpinions } from "../db/knowledge";
 import type { Status } from "../content/lifecycle";
 import { recentHooks } from "./context";
+import { parseBrief, produceVisual } from "./creative";
 
 export const EditorReportSchema = z.object({
   findings: z.array(z.object({
@@ -28,8 +29,9 @@ const NEEDS_BER = new Set(["open_placeholder"]);
  * to the writer. Text-only formats skip creative; visual formats wait there
  * until their image is attached.
  */
-export function routeAfterReview(format: string, hasAssets: boolean, checks: { check: string; severity: string }[]): Status[] {
+export function routeAfterReview(format: string, hasAssets: boolean, checks: { check: string; severity: string }[], wantsDataCard = false): Status[] {
   if (checks.some((c) => c.severity === "blocking" && !NEEDS_BER.has(c.check))) return ["drafting"];
+  if (wantsDataCard && !hasAssets && format !== "article" && format !== "newsletter") return ["creative_production"];
   if (TEXT_FORMATS.has(format) || hasAssets) return ["creative_production", "awaiting_approval"];
   return ["creative_production"];
 }
@@ -83,7 +85,9 @@ export async function reviewItem(itemId: string): Promise<{ route: Status; repor
   });
 
   const checks = [...lintChecks.map((c) => ({ check: c.check_name, severity: c.severity })), ...report.findings];
-  const steps = routeAfterReview(item.format, ver.asset_ids.length > 0, checks);
+  const brief = parseBrief(item.visual_concept);
+  const wantsCard = !!brief && (brief.kind === "data_card" || brief.kind === "chart") && brief.data.length > 0;
+  const steps = routeAfterReview(item.format, ver.asset_ids.length > 0, checks, wantsCard);
   for (const s of steps) await advance(itemId, s, "agent:editor");
   return { route: steps[steps.length - 1], report };
 }
@@ -100,6 +104,10 @@ export async function runItem(itemId: string, opts: { extraContext?: string; ass
     await draftItem(itemId, { assetIds: opts.assetIds, extraContext: [opts.extraContext, editorNotes].filter(Boolean).join("\n\n") || undefined });
     last = await reviewItem(itemId);
     if (last.route !== "drafting") break;
+  }
+  if (last?.route === "creative_production") {
+    const made = await produceVisual(itemId);
+    return { ...last, route: made.status as Status };
   }
   return last;
 }
