@@ -1,0 +1,50 @@
+# Totality Capital Advisory company page.
+slug: tca
+name: Totality Capital Advisory
+kind: company
+account: linkedin_org
+website: https://totalitycapital.ae/
+timezone: Asia/Dubai
+
+positioning: >
+  Private advisory on UAE real estate as long-term capital allocation for UHNW
+  individuals, families and their trusted intermediaries. Structure before listings.
+
+voice:
+  register: calm, restrained, institutional, discreet
+  reference_lines:
+    - "Serious capital requires calm decisions."
+  do:
+    - Downside before upside
+    - Governance, structure, liquidity, time horizon
+    - Place the UAE honestly in a global context
+  dont:
+    - Brokerage language, urgency, listings, mass-market developments
+    - Anything that reads as an offer or solicitation
+
+content_mix:
+  institutional_investment_insights: 30
+  macroeconomic_analysis: 25
+  portfolio_and_risk_management: 20
+  family_office_and_wealth_strategy: 15
+  advisory_positioning_and_conversion: 10
+
+cadence_start:
+  posts_per_week: 2
+  articles_per_month: 1
+
+conversion_goal: qualified relationships with sophisticated and institutional investors
+
+regulatory:
+  # From the website, 2026-12-17. Must be confirmed by Ber before launch.
+  provides_regulated_investment_advice: false
+  execution_partner: Totality Real Estate (licensed in the UAE)
+  hard_rules:
+    - Never offer or solicit securities, funds or investment products
+    - Never imply a DFSA, FSRA or SCA licence
+    - No return promises or performance figures for Totality-arranged deals
+    - Avoid "investment mandate" and "private investment opportunity" unless compliance approves the wording
+    - Articles carry the standard non-solicitation disclaimer
+  disclaimer: >
+    Nothing here is an offer to sell or a solicitation of an offer to buy, and none of it
+    is financial, legal, tax or regulatory advice.

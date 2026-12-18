@@ -1,0 +1,78 @@
+# Source registry. DRAFT: awaiting Ber's agreement (registry doc, 2026-12-18).
+# Nothing is written from a source that is not listed here.
+#
+# tier 1        official and primary: numbers may be published with date and link
+# tier 2        institutional research: publishable, always attributed
+# tier 3        news: event detection only, trace to tier 1/2 before using a number
+# tier 4        signals: background only, never cited as fact
+# internal      Ber's opinions, Totality data: publishable after approval
+#
+# access: api | rss | download | website | mcp | manual | internal
+# brands: ber | tre | tca
+status: draft
+
+rules:
+  max_age_days:
+    transaction_data_for_current_market_posts: 30
+    macro_data: 365
+  numbers_require_tier: ["1", "2", "internal"]
+  scraping_against_terms: forbidden
+  paid_sources_require_licence: true
+
+sources:
+  # ---------------- Tier 1
+  - { key: dld_open_data, name: Dubai Land Department open data, tier: "1", url: "https://dubailand.gov.ae/en/open-data/", access: download, brands: [ber, tre, tca], reliability: 5 }
+  - { key: dxbinteract, name: DXBinteract, tier: "1", url: "https://dxbinteract.com/", access: mcp, brands: [tre, tca], reliability: 4, notes: "DLD-based. Server API access to confirm." }
+  - { key: adrec, name: Abu Dhabi Real Estate Centre and DARI, tier: "1", url: "https://www.adrec.gov.ae/", access: website, brands: [tre, tca], reliability: 5 }
+  - { key: rera_dld_regulation, name: RERA and DLD regulations, tier: "1", url: "https://dubailand.gov.ae/", access: website, brands: [tre], reliability: 5 }
+  - { key: dsc, name: Dubai Statistics Center, tier: "1", url: "https://www.dsc.gov.ae/", access: website, brands: [ber, tre, tca], reliability: 5 }
+  - { key: scad, name: Statistics Centre Abu Dhabi, tier: "1", url: "https://www.scad.gov.ae/", access: website, brands: [tre, tca], reliability: 5 }
+  - { key: fcsc, name: UAE Federal Competitiveness and Statistics Centre, tier: "1", url: "https://fcsc.gov.ae/", access: website, brands: [ber, tca], reliability: 5 }
+  - { key: cbuae, name: Central Bank of the UAE, tier: "1", url: "https://www.centralbank.ae/", access: website, brands: [ber, tre, tca], reliability: 5 }
+  - { key: wam, name: WAM Emirates News Agency, tier: "1", url: "https://www.wam.ae/", access: rss, brands: [ber, tre, tca], reliability: 5 }
+  - { key: u_ae, name: UAE government portal, tier: "1", url: "https://u.ae/", access: website, brands: [ber, tre, tca], reliability: 5 }
+  - { key: icp_gdrfa, name: ICP and GDRFA residency rules, tier: "1", url: "https://icp.gov.ae/", access: website, brands: [ber, tre], reliability: 5 }
+  - { key: difc, name: DIFC, tier: "1", url: "https://www.difc.ae/", access: website, brands: [tca], reliability: 5 }
+  - { key: adgm, name: ADGM, tier: "1", url: "https://www.adgm.com/", access: website, brands: [tca], reliability: 5 }
+  - { key: dfsa, name: DFSA, tier: "1", url: "https://www.dfsa.ae/", access: website, brands: [tca], reliability: 5 }
+  - { key: fsra, name: ADGM FSRA, tier: "1", url: "https://www.adgm.com/operating-in-adgm/financial-services-regulatory-authority", access: website, brands: [tca], reliability: 5 }
+  - { key: dubai_2040_d33, name: Dubai 2040 Master Plan and D33 Agenda, tier: "1", access: download, brands: [ber, tre, tca], reliability: 5 }
+  - { key: imf, name: IMF (UAE Article IV, WEO), tier: "1", url: "https://www.imf.org/", access: api, brands: [ber, tca], reliability: 5 }
+  - { key: world_bank, name: World Bank data, tier: "1", url: "https://data.worldbank.org/", access: api, brands: [tca], reliability: 5 }
+
+  # ---------------- Tier 2
+  - { key: knight_frank, name: Knight Frank research and The Wealth Report, tier: "2", url: "https://www.knightfrank.com/research", access: download, brands: [tre, tca], reliability: 4 }
+  - { key: cbre, name: CBRE UAE market reviews, tier: "2", access: download, brands: [tre, tca], reliability: 4 }
+  - { key: jll, name: JLL UAE research, tier: "2", access: download, brands: [tre, tca], reliability: 4 }
+  - { key: savills, name: Savills research, tier: "2", access: download, brands: [tre, tca], reliability: 4 }
+  - { key: cushman_core, name: Cushman and Wakefield Core, tier: "2", access: download, brands: [tre], reliability: 4 }
+  - { key: property_monitor, name: Property Monitor, tier: "2", access: manual, brands: [tre], reliability: 4, notes: "Some data paid" }
+  - { key: valustrat, name: ValuStrat, tier: "2", access: download, brands: [tre], reliability: 4 }
+  - { key: ubs_wealth, name: UBS Global Wealth and Family Office reports, tier: "2", access: download, brands: [tca], reliability: 4 }
+  - { key: henley, name: Henley and Partners migration reports, tier: "2", access: download, brands: [ber, tca], reliability: 2, notes: "Methodology disputed. Always label as an estimate." }
+  - { key: rating_agencies, name: Fitch, S&P, Moody's, tier: "2", access: website, brands: [tca], reliability: 4 }
+  - { key: snb_finma, name: Swiss National Bank and FINMA, tier: "2", access: website, brands: [tca], reliability: 5 }
+  - { key: ai_index, name: Stanford AI Index and UAE AI Office, tier: "2", access: download, brands: [ber], reliability: 4 }
+
+  # ---------------- Tier 3
+  - { key: reuters, name: Reuters, tier: "3", access: website, brands: [ber, tre, tca], reliability: 4 }
+  - { key: bloomberg, name: Bloomberg, tier: "3", access: manual, brands: [ber, tca], reliability: 4, notes: "Paywalled. Only with licence." }
+  - { key: ft, name: Financial Times, tier: "3", access: manual, brands: [ber, tca], reliability: 4, notes: "Paywalled. Only with licence." }
+  - { key: the_national, name: The National, tier: "3", access: rss, brands: [ber, tre, tca], reliability: 3 }
+  - { key: gulf_news, name: Gulf News, tier: "3", access: rss, brands: [ber, tre], reliability: 3 }
+  - { key: khaleej_times, name: Khaleej Times, tier: "3", access: rss, brands: [ber, tre], reliability: 3 }
+  - { key: arabian_business, name: Arabian Business, tier: "3", access: rss, brands: [ber, tre, tca], reliability: 3 }
+  - { key: agbi, name: AGBI, tier: "3", access: rss, brands: [ber, tca], reliability: 3 }
+  - { key: zawya, name: Zawya, tier: "3", access: rss, brands: [tre, tca], reliability: 3 }
+
+  # ---------------- Tier 4
+  - { key: developer_releases, name: Developer press releases and brochures, tier: "4", access: website, brands: [tre], reliability: 2, notes: "Interested party. Never repeat prices or sold-out claims as fact." }
+  - { key: portals, name: Bayut and Property Finder market reports, tier: "4", access: website, brands: [tre], reliability: 2, notes: "Pending Ber's decision." }
+  - { key: competitor_posts, name: Competitor and thought-leader LinkedIn posts, tier: "4", access: manual, brands: [ber, tre, tca], reliability: 1, notes: "Read for gaps only. Never copied." }
+  - { key: reelly, name: Reelly off-plan inventory, tier: "4", access: mcp, brands: [tre], reliability: 3 }
+
+  # ---------------- Internal
+  - { key: opinion_bank, name: Ber's approved opinions, tier: internal, access: internal, brands: [ber, tre, tca], reliability: 5 }
+  - { key: totality_deals, name: Totality distressed deals, tier: internal, url: "https://totalityestates.com/distress-deals-dubai/", access: internal, brands: [ber, tre], reliability: 4, notes: "Re-checked against DLD before each post." }
+  - { key: totality_deal_data, name: Totality anonymised deal data, tier: internal, access: internal, brands: [tre, tca], reliability: 4 }
+  - { key: client_questions, name: Recurring client questions (anonymised), tier: internal, access: internal, brands: [ber, tre, tca], reliability: 3, notes: "Pending Ber's decision." }

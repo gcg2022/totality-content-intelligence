@@ -1,0 +1,54 @@
+# Totality Real Estate company page.
+slug: tre
+name: Totality Real Estate
+kind: company
+account: linkedin_org
+website: https://totalityestates.com/
+timezone: Asia/Dubai
+
+positioning: >
+  Independent, data-led Dubai and Abu Dhabi brokerage for international investors.
+  Buy-side. Decisions on transaction data, not brochures or developer pitches.
+
+voice:
+  register: direct, anti-hype, numerate
+  reference_lines:          # from the website, the tone to match
+    - "The real numbers behind every Dubai deal. Including ours."
+    - "If a deal is bad, we say so, whoever is selling it."
+    - "Dubai property, explained straight."
+  do:
+    - Lead with a figure and its source
+    - Explain the risk alongside the opportunity
+    - "Be fair to developers: explain incentives, not accusations"
+  dont:
+    - Guaranteed returns, unsupported forecasts, "once in a lifetime", urgency tactics
+    - Repeat developer prices or "sold out" claims as fact
+
+content_mix:
+  market_intelligence: 30
+  investor_education: 25
+  property_and_investment_analysis: 20
+  case_studies_and_strategy: 15
+  direct_lead_generation: 10
+
+cadence_start:
+  posts_per_week: 3
+  articles_per_month: 2     # website first (canonical), LinkedIn version after
+
+conversion_goal: qualified property investment inquiries
+
+lead_capture:
+  - WhatsApp (prefilled message)
+  - Calendly consultation
+  - Distressed deal alerts sign-up
+  - Emailed PDF breakdowns
+
+regulatory:
+  rera_number: "44416"
+  trade_licence: "1368010"
+  property_ads_need_trakheesi: true   # specific unit or project promotion needs DLD permit + QR
+
+facts:
+  - statement: RERA 44416, trade licence 1368010
+    source: totalityestates.com footer
+    verified: false

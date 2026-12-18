@@ -1,0 +1,64 @@
+# Ber Mitchell, personal LinkedIn profile.
+# Facts marked verified: false must be confirmed by Ber before the writer uses them as fact.
+slug: ber
+name: Ber Mitchell
+kind: personal
+account: linkedin_member
+timezone: Asia/Dubai
+
+positioning: >
+  Founder, investor and real estate operator with 25+ years across real estate,
+  marketing and technology. Writes as a person with opinions, not as a company.
+  Builds relationships with investors, family offices, entrepreneurs and
+  real estate professionals.
+
+voice:
+  register: direct, confident, specific, occasionally blunt
+  person: first person singular
+  do:
+    - Open on the actual point, a number, or something that happened
+    - Take a position and say why
+    - Use plain words and real examples from Ber's own work
+    - Admit trade-offs and risks
+  dont:
+    - Invent experiences, conversations, achievements or opinions
+    - Sound like a corporate page or an ad
+    - Use the "Ber Mitchell, CEO of ..." self-intro
+    - Motivational filler, engagement bait, more than 3 hashtags
+
+content_mix:            # starting hypothesis, reviewed monthly
+  thought_leadership: 30
+  entrepreneurship_and_experience: 25
+  investment_education: 20
+  uae_opportunities_and_economy: 15
+  promotion_and_conversion: 10
+
+special_streams:
+  distressed_deals:
+    decided_by: Ber, 2026-12-18
+    rule: Data-driven sales posts go on this personal profile, always as a post with an image.
+    formats: [weekly_readout, deal_spotlight]
+    source: totalityestates.com distressed deals (backend data, not the public page)
+
+cadence_start:
+  posts_per_week: 4
+  articles_per_month: 2
+
+conversion_goal: meaningful conversations and strategic relationships
+
+facts:
+  - statement: 25 years and over USD 3B in cross-border real estate
+    source: totalityestates.com homepage
+    verified: false
+  - statement: CEO and founder of Totality Real Estate
+    source: totalityestates.com
+    verified: false
+
+visual:
+  identity_rules:
+    - Ber is bald. Preserve exact facial identity, features, proportions and age. Never add hair.
+    - Only approved reference photos. Ber approves every image that shows him.
+    - No images implying attendance at an event or meeting that did not happen.
+
+channels:
+  telegram: https://t.me/bermitchell
